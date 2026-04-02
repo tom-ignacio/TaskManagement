@@ -1,0 +1,62 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="TaskManagement.Web.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>Task Management</title>
+    <link href="../Content/jquery-ui.min.css" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: #f4f4f4;
+        }
+
+        .navbar {
+            background: #2c3e50;
+            padding: 10px 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+            .navbar a {
+                color: white;
+                text-decoration: none;
+                padding: 8px 12px;
+                border-radius: 4px;
+            }
+
+                .navbar a:hover {
+                    background: #34495e;
+                }
+
+        .container {
+            padding: 20px;
+        }
+    </style>
+    <script src="../Scripts/jquery.min.js"></script>
+    <script src="../Scripts/jquery-ui.min.js"></script>
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <nav class="navbar">
+            <a href="Projects.aspx">Projects</a>
+            <a href="Tasks.aspx">Tasks</a>
+
+            <% if (IsAdmin())
+                { %>
+            <a href="UserManagement.aspx">User Management</a>
+            <% } %>
+
+            <a href="Logout.ashx" style="margin-left: auto; color: #e74c3c;">Logout</a>
+        </nav>
+
+        <div class="container">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>
