@@ -102,7 +102,7 @@ VALUES ('Maria', 'Lopez', '123456789', '1999-01-01', 1, 1, 1, 'admin', '$2a$11$Z
 
 ```xml
 <connectionStrings>
-  <add name="DbConnection" 
+  <add name="DbConnectionString" 
        connectionString="Data Source=YOUR_SERVER_NAME;Initial Catalog=TaskManagementDB;Integrated Security=True" 
        providerName="System.Data.SqlClient" />
 </connectionStrings>
