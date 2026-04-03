@@ -4,10 +4,11 @@ using System.Web;
 using System.Web.Services;
 using TaskManagement.BLL.Services;
 using TaskManagement.Entities.Models;
+using TaskManagement.Web.Helpers;
 
 namespace TaskManagement.Web.Pages.Management
 {
-    public partial class TaskComments : System.Web.UI.Page
+    public partial class TaskComments : BasePage
     {
         private static readonly CommentService _commentSvc = new CommentService();
 

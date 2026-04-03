@@ -132,7 +132,7 @@
 
         <div class="filter-bar">
             <div style="flex: 1;">
-                <label style="font-size: 11px; font-weight: bold; color: #888; display: block; margin-bottom: 5px;">Search (Name, ID, Username)</label>
+                <label style="font-size: 11px; font-weight: bold; color: #888; display: block; margin-bottom: 5px;">Search (Name, ID, Username, Details)</label>
                 <input type="text" id="txtSearch" placeholder="Type to filter..." />
             </div>
             <div style="width: 200px;">
@@ -147,6 +147,9 @@
                 <tr>
                     <th>Full Name</th>
                     <th>ID Card</th>
+                    <th>Birth Date</th>
+                    <th>Gender</th>
+                    <th>Marital Status</th>
                     <th>Username</th>
                     <th>Role</th>
                     <th>Actions</th>
@@ -200,9 +203,25 @@
 
     <script>
         let currentUserId = 0;
+        let gendersMaster = [];
+        let statusesMaster = [];
 
         $(document).ready(function () {
+            // 1. Inicializar Tooltips
             $(document).tooltip({ track: true });
+
+            // 2. Inicializar Diálogo (Evita el error de "prior to initialization")
+            $("#userDialog").dialog({
+                autoOpen: false, 
+                modal: true, 
+                width: 500,
+                buttons: {
+                    "Confirm": saveUser,
+                    "Cancel": function () { $(this).dialog("close"); }
+                }
+            });
+
+            // 3. Configurar Botones
             $("#btnNew").button({ icon: "ui-icon-plus" }).click(() => openDialog(0));
 
             $("#btnPrint").button({ icon: "ui-icon-print" }).click(function () {
@@ -220,21 +239,13 @@
                 filterTable();
             });
 
+            // 4. Eventos de búsqueda
             $("#txtSearch").on("keyup", filterTable);
             $("#ddlFilterRole").on("change", filterTable);
 
-            loadUsers();
+            // 5. Cargar datos en orden
             loadCatalogs();
-
-            $("#userDialog").dialog({
-                autoOpen: false, modal: true, width: 500,
-                buttons: {
-                    "Confirm": saveUser,
-                    "Cancel": function () { $(this).dialog("close"); }
-                }
-            });
         });
-
 
         function loadUsers() {
             $.ajax({
@@ -243,20 +254,32 @@
                 success: (r) => {
                     let rows = "";
                     r.d.forEach(u => {
+                        const genderName = gendersMaster.find(x => x.Id === u.GenderId)?.Name || "N/A";
+                        const statusName = statusesMaster.find(x => x.Id === u.MaritalStatusId)?.Name || "N/A";
+                        
+                        let dateStr = "";
+                        if (u.BirthDate) {
+                            let date = new Date(parseInt(u.BirthDate.substr(6)));
+                            dateStr = date.toLocaleDateString();
+                        }
+
                         rows += `<tr data-roleid="${u.RoleId}">
                     <td>${u.FirstName} ${u.LastName}</td>
                     <td>${u.IdentityCard}</td>
+                    <td>${dateStr}</td>
+                    <td>${genderName}</td>
+                    <td>${statusName}</td>
                     <td>${u.Username}</td>
                     <td><span class="ui-tag">${u.RoleName}</span></td>
                     <td>
-                        <button type="button" onclick="prepareEdit(${u.UserId}); return false;">Edit</button>
-                        <button type="button" onclick="deleteUser(${u.UserId}); return false;">Delete</button>
+                        <button type="button" class="btn-edit" onclick="prepareEdit(${u.UserId}); return false;">Edit</button>
+                        <button type="button" class="btn-delete" onclick="deleteUser(${u.UserId}); return false;">Delete</button>
                     </td>
                 </tr>`;
                     });
                     $("#tblUsers tbody").html(rows);
-                    $("td button:contains('Edit')").button({ icon: "ui-icon-pencil" });
-                    $("td button:contains('Delete')").button({ icon: "ui-icon-trash" });
+                    $(".btn-edit").button({ icon: "ui-icon-pencil" });
+                    $(".btn-delete").button({ icon: "ui-icon-trash" });
                     filterTable();
                 }
             });
@@ -268,6 +291,9 @@
                 contentType: "application/json; charset=utf-8", dataType: "json",
                 success: function (r) {
                     const d = r.d;
+                    gendersMaster = d.genders;
+                    statusesMaster = d.statuses;
+
                     const fill = (id, list, placeholder) => {
                         let html = `<option value="">${placeholder}</option>`;
                         list.forEach(i => html += `<option value="${i.Id}">${i.Name}</option>`);
@@ -277,6 +303,8 @@
                     fill("ddlFilterRole", d.roles, "All Roles");
                     fill("ddlGender", d.genders, "Select Gender...");
                     fill("ddlMaritalStatus", d.statuses, "Select Marital Status...");
+
+                    loadUsers();
                 }
             });
         }
@@ -288,12 +316,10 @@
 
             $("#tblUsers tbody tr").each(function () {
                 const row = $(this);
-                const name = row.find("td:eq(0)").text().toLowerCase();
-                const idCard = row.find("td:eq(1)").text().toLowerCase();
-                const username = row.find("td:eq(2)").text().toLowerCase();
-                const rowRoleText = row.find("td:eq(3)").text().toLowerCase().trim();
+                const rowContent = row.text().toLowerCase();
+                const rowRoleText = row.find("td:eq(6)").text().toLowerCase().trim();
 
-                const matchesSearch = name.includes(searchText) || idCard.includes(searchText) || username.includes(searchText);
+                const matchesSearch = rowContent.includes(searchText);
                 const matchesRole = isAllRoles || (rowRoleText === selectedRoleText);
                 row.toggle(matchesSearch && matchesRole);
             });
@@ -301,16 +327,11 @@
 
         function prepareEdit(id) {
             $.ajax({
-                type: "POST",
-                url: "UserManagement.aspx/GetUserById",
-                data: JSON.stringify({ id: id }),
-                contentType: "application/json; charset=utf-8",
+                type: "POST", url: "UserManagement.aspx/GetUserById",
+                data: JSON.stringify({ id: id }), contentType: "application/json; charset=utf-8",
                 success: (r) => {
                     const u = r.d;
                     openDialog(u.UserId, u.FirstName, u.LastName, u.IdentityCard, u.Username, u.RoleId, u.BirthDate, u.GenderId, u.MaritalStatusId);
-                },
-                error: (err) => {
-                    console.error("Failed to fetch user", err);
                 }
             });
         }
@@ -319,6 +340,7 @@
             currentUserId = id;
             $("#notification").hide();
             $("input, select").removeClass("ui-state-error-input");
+            
             if (id > 0) {
                 $("#txtFirstName").val(firstName);
                 $("#txtLastName").val(lastName);
@@ -344,13 +366,16 @@
             const fields = ["#txtFirstName", "#txtLastName", "#txtIdentity", "#txtUsername", "#ddlRole", "#txtBirthDate", "#ddlGender", "#ddlMaritalStatus"];
             if (currentUserId === 0) fields.push("#txtPassword");
             fields.forEach(s => { if (!$(s).val()) { $(s).addClass("ui-state-error-input"); isValid = false; } });
+            
             if (!isValid) return;
+
             let user = {
                 UserId: currentUserId, FirstName: $("#txtFirstName").val(), LastName: $("#txtLastName").val(),
                 IdentityCard: $("#txtIdentity").val(), BirthDate: $("#txtBirthDate").val(),
                 GenderId: parseInt($("#ddlGender").val()), MaritalStatusId: parseInt($("#ddlMaritalStatus").val()),
                 RoleId: parseInt($("#ddlRole").val()), Username: $("#txtUsername").val(), Password: $("#txtPassword").val()
             };
+
             $.ajax({
                 type: "POST", url: "UserManagement.aspx/Save",
                 data: JSON.stringify({ user: user }), contentType: "application/json; charset=utf-8",

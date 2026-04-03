@@ -15,6 +15,8 @@ namespace TaskManagement.Entities.Models
         public string Username { get; set; }
         public string Password { get; set; }
         public string RoleName { get; set; }
+        public string GenderName { get; set; }
+        public string MaritalStatusName { get; set; }
         public bool IsActive { get; set; }
     }
 

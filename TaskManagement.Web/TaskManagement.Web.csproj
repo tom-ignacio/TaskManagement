@@ -107,6 +107,9 @@
     <Compile Include="Pages\Auth\Logout.ashx.cs">
       <DependentUpon>Logout.ashx</DependentUpon>
     </Compile>
+    <Compile Include="Pages\Helpers\BasePage.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="Pages\Management\ProjectManagement.aspx.cs">
       <DependentUpon>ProjectManagement.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

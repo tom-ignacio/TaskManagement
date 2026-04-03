@@ -12,7 +12,7 @@ public class UserRepository
         using (var cn = Connection.GetConnection())
         {
             string sql = @"SELECT u.*, r.Name as RoleName FROM Users u 
-                           INNER JOIN Roles r ON u.RoleId = r.RoleId WHERE u.IsActive = 1";
+                       INNER JOIN Roles r ON u.RoleId = r.RoleId WHERE u.IsActive = 1";
             var cmd = new SqlCommand(sql, cn);
             cn.Open();
             using (var dr = cmd.ExecuteReader())
@@ -26,7 +26,11 @@ public class UserRepository
                         LastName = dr["LastName"].ToString(),
                         IdentityCard = dr["IdentityCard"].ToString(),
                         Username = dr["Username"].ToString(),
-                        RoleName = dr["RoleName"].ToString()
+                        RoleName = dr["RoleName"].ToString(),
+                        BirthDate = dr["BirthDate"] != DBNull.Value ? (DateTime)dr["BirthDate"] : DateTime.MinValue,
+                        GenderId = dr["GenderId"] != DBNull.Value ? (int)dr["GenderId"] : 0,
+                        MaritalStatusId = dr["MaritalStatusId"] != DBNull.Value ? (int)dr["MaritalStatusId"] : 0,
+                        RoleId = (int)dr["RoleId"]
                     });
                 }
             }

@@ -6,10 +6,11 @@ using TaskManagement.Entities;
 using TaskManagement.BLL.Services;
 using Microsoft.Reporting.WebForms;
 using TaskManagement.Entities.Models;
+using TaskManagement.Web.Helpers;
 
 namespace TaskManagement.Web.Pages.Reports
 {
-    public partial class ProjectReport : System.Web.UI.Page
+    public partial class ProjectReport : BasePage
     {
         private readonly ProjectService _svc = new ProjectService();
 

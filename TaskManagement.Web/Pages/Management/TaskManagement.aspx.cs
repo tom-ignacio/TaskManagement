@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Web.Services;
 using TaskManagement.BLL.Services;
 using TaskManagement.Entities.Models;
+using TaskManagement.Web.Helpers;
 
 namespace TaskManagement.Web.Pages.Management
 {
-    public partial class TaskManagement : System.Web.UI.Page
+    public partial class TaskManagement : BasePage
     {
         private static readonly TaskService _taskSvc = new TaskService();
         private static readonly UserService _userSvc = new UserService();

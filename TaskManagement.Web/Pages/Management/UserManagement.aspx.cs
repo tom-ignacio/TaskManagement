@@ -5,10 +5,11 @@ using System.Data.SqlClient;
 using TaskManagement.Entities.Models;
 using TaskManagement.BLL.Services;
 using System.Web;
+using TaskManagement.Web.Helpers;
 
 namespace TaskManagement.Web.Pages.Management
 {
-    public partial class UserManagement : System.Web.UI.Page
+    public partial class UserManagement : BasePage
     {
         private static readonly UserService _svc = new UserService();
 
@@ -16,9 +17,9 @@ namespace TaskManagement.Web.Pages.Management
         {
             HttpCookie authCookie = Request.Cookies["AuthCookie"];
 
-            if (authCookie == null || authCookie["RoleId"] != "1")
+            if (authCookie["RoleId"] != "1")
             {
-                Response.Redirect("../Auth/Login.aspx");
+                Response.Redirect("../Management/ProjectManagement.aspx");
             }
         }
 
