@@ -2,11 +2,11 @@
 using System.Web.Services;
 using System.Collections.Generic;
 using System.Data.SqlClient;
-using TaskManagement.Entities;
+using TaskManagement.Entities.Models;
 using TaskManagement.BLL.Services;
 using System.Web;
 
-namespace TaskManagement.Web.Pages
+namespace TaskManagement.Web.Pages.Management
 {
     public partial class UserManagement : System.Web.UI.Page
     {
@@ -18,7 +18,7 @@ namespace TaskManagement.Web.Pages
 
             if (authCookie == null || authCookie["RoleId"] != "1")
             {
-                Response.Redirect("Login.aspx");
+                Response.Redirect("../Auth/Login.aspx");
             }
         }
 

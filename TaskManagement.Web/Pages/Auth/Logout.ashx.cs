@@ -2,7 +2,7 @@
 using System.Web;
 using System.Web.SessionState;
 
-namespace TaskManagement.Web.Pages
+namespace TaskManagement.Web.Pages.Auth
 {
 
     public class Logout : IHttpHandler, IRequiresSessionState

@@ -6,12 +6,18 @@
 <html>
 <head runat="server">
     <title>User Report</title>
+    <style>
+        body { margin: 0; padding: 0; }
+    </style>
 </head>
 <body>
     <form id="form1" runat="server">
         <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
-        <rsweb:ReportViewer ID="rvUsers" runat="server" Width="100%" Height="600px">
-        </rsweb:ReportViewer>
+        <div>
+            <rsweb:ReportViewer ID="rvUsers" runat="server" Width="100%" Height="600px"
+                ShowPrintButton="true" ShowParameterPrompts="false">
+            </rsweb:ReportViewer>
+        </div>
     </form>
 </body>
 </html>

@@ -1,4 +1,4 @@
-﻿<%@ Page Title="User Management" Language="C#" MasterPageFile="Site.Master" AutoEventWireup="true" CodeBehind="UserManagement.aspx.cs" Inherits="TaskManagement.Web.Pages.UserManagement" %>
+﻿<%@ Page Title="User Management" Language="C#" MasterPageFile="~/Pages/Site.Master" AutoEventWireup="true" CodeBehind="UserManagement.aspx.cs" Inherits="TaskManagement.Web.Pages.Management.UserManagement" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>
@@ -123,7 +123,7 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
     <div class="container">
         <div class="header-actions">
-            <h2 style="color: #2c3e50; margin: 0;">System Users</h2>
+            <h2 style="color: #2c3e50; margin: 0;">User Management</h2>
             <div>
                 <button id="btnNew" type="button">New User</button>
                 <button id="btnPrint" type="button">View Report</button>
@@ -159,31 +159,40 @@
             <div id="notification"></div>
             <div class="form-grid">
                 <div class="form-row">
-                    <label>First Name</label><input id="txtFirstName" type="text" />
+                    <label>First Name</label>
+                    <input id="txtFirstName" type="text" title="Enter the user's first name" />
                 </div>
                 <div class="form-row">
-                    <label>Last Name</label><input id="txtLastName" type="text" />
+                    <label>Last Name</label>
+                    <input id="txtLastName" type="text" title="Enter the user's last name" />
                 </div>
                 <div class="form-row">
-                    <label>Identity Card</label><input id="txtIdentity" type="text" />
+                    <label>Identity Card</label>
+                    <input id="txtIdentity" type="text" title="Unique identification number" />
                 </div>
                 <div class="form-row">
-                    <label>Birth Date</label><input id="txtBirthDate" type="date" />
+                    <label>Birth Date</label>
+                    <input id="txtBirthDate" type="date" title="Select the user's date of birth from the calendar" />
                 </div>
                 <div class="form-row">
-                    <label>Gender</label><select id="ddlGender"></select>
+                    <label>Gender</label>
+                    <select id="ddlGender" title="Select the user's gender"></select>
                 </div>
                 <div class="form-row">
-                    <label>Marital Status</label><select id="ddlMaritalStatus"></select>
+                    <label>Marital Status</label>
+                    <select id="ddlMaritalStatus" title="Select current marital status"></select>
                 </div>
                 <div class="form-row">
-                    <label>Role</label><select id="ddlRole"></select>
+                    <label>Role</label>
+                    <select id="ddlRole" title="Assign a role to define user permissions"></select>
                 </div>
                 <div class="form-row">
-                    <label>Username</label><input id="txtUsername" type="text" />
+                    <label>Username</label>
+                    <input id="txtUsername" type="text" title="Unique name used for logging into the system" />
                 </div>
                 <div id="passArea" class="form-row full">
-                    <label>Password</label><input id="txtPassword" type="password" />
+                    <label>Password</label>
+                    <input id="txtPassword" type="password" title="Set a secure password for this account" />
                 </div>
             </div>
         </div>
@@ -201,7 +210,7 @@
                 const isAll = $("#ddlFilterRole").val() === "";
                 const roleParam = isAll ? "" : roleText;
                 const search = $("#txtSearch").val() || "";
-                const url = `UserReport.aspx?role=${encodeURIComponent(roleParam)}&search=${encodeURIComponent(search)}`;
+                const url = `../Reports/UserReport.aspx?role=${encodeURIComponent(roleParam)}&search=${encodeURIComponent(search)}`;
                 window.open(url, '_blank');
             });
 

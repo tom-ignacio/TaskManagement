@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using TaskManagement.Entities;
+using TaskManagement.Entities.Models;
 using TaskManagement.BLL.Services;
 using Microsoft.Reporting.WebForms;
 
@@ -22,7 +22,7 @@ namespace TaskManagement.Web.Pages
                 }
                 catch (Exception ex)
                 {
-                    Response.Write("<script>alert('Error al generar reporte: " + ex.Message + "');</script>");
+                    Response.Write("<script>alert('Error generating report: " + ex.Message + "');</script>");
                 }
             }
         }

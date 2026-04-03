@@ -5,7 +5,7 @@
 <head runat="server">
     <meta charset="utf-8" />
     <title>Task Management</title>
-    <link href="../Content/jquery-ui.min.css" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/Content/jquery-ui.min.css") %>" rel="stylesheet" />
     <style>
         body {
             font-family: 'Segoe UI', sans-serif;
@@ -36,22 +36,21 @@
             padding: 20px;
         }
     </style>
-    <script src="../Scripts/jquery.min.js"></script>
-    <script src="../Scripts/jquery-ui.min.js"></script>
+    <script src="<%= ResolveUrl("~/Scripts/jquery.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/jquery-ui.min.js") %>"></script>
     <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
 </head>
 <body>
     <form id="form1" runat="server">
         <nav class="navbar">
-            <a href="Projects.aspx">Projects</a>
-            <a href="Tasks.aspx">Tasks</a>
+            <a href="/Pages/Management/ProjectManagement.aspx">Projects</a>
 
             <% if (IsAdmin())
                 { %>
-            <a href="UserManagement.aspx">User Management</a>
+            <a href="/Pages/Management/UserManagement.aspx">Users</a>
             <% } %>
 
-            <a href="Logout.ashx" style="margin-left: auto; color: #e74c3c;">Logout</a>
+            <a href="/Pages/Auth/Logout.ashx" style="margin-left: auto; color: #e74c3c;">Logout</a>
         </nav>
 
         <div class="container">

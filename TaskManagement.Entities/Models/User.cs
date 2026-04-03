@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace TaskManagement.Entities
+namespace TaskManagement.Entities.Models
 {
     public class User
     {

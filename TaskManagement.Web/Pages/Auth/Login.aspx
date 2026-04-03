@@ -1,10 +1,10 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="TaskManagement.Web.Pages.Login" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="TaskManagement.Web.Pages.Auth.Login" %>
 
 <!DOCTYPE html>
 <html>
 <head>
     <title>Task Manager - Sign In</title>
-    <link href="../Content/jquery-ui.min.css" rel="stylesheet" />
+    <link href="../../Content/jquery-ui.min.css" rel="stylesheet" />
     <style>
         body {
             font-family: 'Segoe UI', sans-serif;
@@ -91,8 +91,8 @@
         <div id="msg"></div>
     </div>
 
-    <script src="../Scripts/jquery.min.js"></script>
-    <script src="../Scripts/jquery-ui.min.js"></script>
+    <script src="../../Scripts/jquery.min.js"></script>
+    <script src="../../Scripts/jquery-ui.min.js"></script>
     <script>
         $(document).ready(function () {
             $(document).tooltip();
@@ -117,7 +117,7 @@
                     dataType: "json",
                     success: function (response) {
                         if (response.d.success) {
-                            window.location.href = "UserManagement.aspx";
+                            window.location.href = "../Management/ProjectManagement.aspx";
                         } else {
                             $("#msg").text(response.d.message).effect("shake", { times: 2, distance: 5 }, 300);
                         }

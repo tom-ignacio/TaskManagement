@@ -7,9 +7,9 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace TaskManagement.Web.Pages {
+namespace TaskManagement.Web.Pages.Management {
     
     
-    public partial class Login {
+    public partial class ProjectManagement {
     }
 }

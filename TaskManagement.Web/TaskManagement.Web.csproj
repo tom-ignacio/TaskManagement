@@ -71,8 +71,13 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config" />
+    <Content Include="Pages\Management\ProjectManagement.aspx" />
+    <Content Include="Pages\Management\TaskComments.aspx" />
+    <Content Include="Pages\Management\TaskManagement.aspx" />
+    <Content Include="Pages\Reports\ProjectReport.aspx" />
+    <Content Include="Pages\Reports\TaskReport.aspx" />
     <Content Include="Pages\Site.Master" />
-    <Content Include="Pages\Logout.ashx" />
+    <Content Include="Pages\Auth\Logout.ashx" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -82,25 +87,60 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\jquery-ui.min.css" />
-    <Content Include="Pages\UserManagement.aspx" />
-    <Content Include="Pages\UserReport.aspx" />
+    <Content Include="Pages\Management\UserManagement.aspx" />
+    <Content Include="Pages\Reports\UserReport.aspx" />
     <Content Include="Scripts\jquery-ui.min.js" />
     <Content Include="Scripts\jquery.min.js" />
-    <Content Include="Pages\Login.aspx" />
+    <Content Include="Pages\Auth\Login.aspx" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Pages\Login.aspx.cs">
+    <Compile Include="Pages\Auth\Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Pages\Login.aspx.designer.cs">
+    <Compile Include="Pages\Auth\Login.aspx.designer.cs">
       <DependentUpon>Login.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Pages\Logout.ashx.cs">
+    <Compile Include="Pages\Auth\Logout.ashx.cs">
       <DependentUpon>Logout.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Management\ProjectManagement.aspx.cs">
+      <DependentUpon>ProjectManagement.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Management\ProjectManagement.aspx.designer.cs">
+      <DependentUpon>ProjectManagement.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Management\TaskComments.aspx.cs">
+      <DependentUpon>TaskComments.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Management\TaskComments.aspx.designer.cs">
+      <DependentUpon>TaskComments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Management\TaskManagement.aspx.cs">
+      <DependentUpon>TaskManagement.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Management\TaskManagement.aspx.designer.cs">
+      <DependentUpon>TaskManagement.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Reports\ProjectReport.aspx.cs">
+      <DependentUpon>ProjectReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Reports\ProjectReport.aspx.designer.cs">
+      <DependentUpon>ProjectReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Reports\TaskReport.aspx.cs">
+      <DependentUpon>TaskReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Reports\TaskReport.aspx.designer.cs">
+      <DependentUpon>TaskReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Site.Master.cs">
       <DependentUpon>Site.Master</DependentUpon>
@@ -109,18 +149,18 @@
     <Compile Include="Pages\Site.Master.designer.cs">
       <DependentUpon>Site.Master</DependentUpon>
     </Compile>
-    <Compile Include="Pages\UserManagement.aspx.cs">
+    <Compile Include="Pages\Management\UserManagement.aspx.cs">
       <DependentUpon>UserManagement.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Pages\UserManagement.aspx.designer.cs">
+    <Compile Include="Pages\Management\UserManagement.aspx.designer.cs">
       <DependentUpon>UserManagement.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Pages\UserReport.aspx.cs">
+    <Compile Include="Pages\Reports\UserReport.aspx.cs">
       <DependentUpon>UserReport.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Pages\UserReport.aspx.designer.cs">
+    <Compile Include="Pages\Reports\UserReport.aspx.designer.cs">
       <DependentUpon>UserReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -139,6 +179,8 @@
     <Folder Include="Content\images\" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Reports\ProjectsList.rdlc" />
+    <EmbeddedResource Include="Reports\TasksList.rdlc" />
     <EmbeddedResource Include="Reports\UsersList.rdlc" />
   </ItemGroup>
   <PropertyGroup>

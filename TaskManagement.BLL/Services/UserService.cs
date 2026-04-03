@@ -1,4 +1,4 @@
-﻿using TaskManagement.Entities;
+﻿using TaskManagement.Entities.Models;
 using TaskManagement.DAL;
 using System.Data;
 using System.Linq;

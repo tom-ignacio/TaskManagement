@@ -2,9 +2,9 @@
 using System.Web;
 using System.Web.Services;
 using TaskManagement.BLL.Services;
-using TaskManagement.Entities;
+using TaskManagement.Entities.Models;
 
-namespace TaskManagement.Web.Pages
+namespace TaskManagement.Web.Pages.Auth
 {
     public partial class Login : System.Web.UI.Page
     {
